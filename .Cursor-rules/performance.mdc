@@ -1,0 +1,25 @@
+---
+
+description: Performance Optimization Rules
+alwaysApply: true
+-----------------
+
+# Performance Rules
+
+* Avoid unnecessary re-renders
+* Use React.memo where needed
+* Use useCallback and useMemo properly
+
+## Lists
+
+* Use FlatList instead of map for long lists
+
+## Images
+
+* Optimize images before rendering
+* Use lazy loading where possible
+
+## Network
+
+* Debounce API calls where needed
+

@@ -4,16 +4,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 const CreateAccountScreen = ({ navigation }: any) => {
   const [isChecked, setIsChecked] = useState(false);
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [isEmailOtpSent, setIsEmailOtpSent] = useState(false);
+  const [isPhoneOtpSent, setIsPhoneOtpSent] = useState(false);
 
   return (
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.keyboardView}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Text style={styles.backIcon}>←</Text>
-          </TouchableOpacity>
           <Text style={styles.headerTitle}>Zipride</Text>
-          <View style={{ width: 24 }} />
         </View>
 
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -37,30 +37,87 @@ const CreateAccountScreen = ({ navigation }: any) => {
               />
             </View>
 
-            <Text style={styles.inputLabel}>VERIFIED EMAIL ADDRESS</Text>
-            <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>✉️</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="name@example.com"
-                keyboardType="email-address"
-                autoCapitalize="none"
-                placeholderTextColor="#999"
-              />
+            <Text style={styles.inputLabel}>EMAIL ADDRESS</Text>
+            <View style={styles.rowContainer}>
+              <View style={[styles.inputContainer, { flex: 1, marginBottom: 0, marginRight: email.length > 0 && !isEmailOtpSent ? 12 : 0 }]}>
+                <Text style={styles.inputIcon}>✉️</Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder="name@example.com"
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  placeholderTextColor="#999"
+                  value={email}
+                  onChangeText={setEmail}
+                />
+              </View>
+              {email.length > 0 && !isEmailOtpSent && (
+                <TouchableOpacity 
+                  style={styles.verifyButton}
+                  onPress={() => setIsEmailOtpSent(true)}
+                >
+                  <Text style={styles.verifyButtonText}>Verify</Text>
+                </TouchableOpacity>
+              )}
             </View>
 
-            <Text style={styles.inputLabel}>VERIFIED PHONE NUMBER</Text>
-            <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>📱</Text>
-              <Text style={styles.countryCode}>+91</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="(555) 000-0000"
-                keyboardType="phone-pad"
-                placeholderTextColor="#999"
-              />
+            {isEmailOtpSent && (
+              <View style={styles.otpSection}>
+                <Text style={styles.inputLabel}>ENTER EMAIL OTP</Text>
+                <View style={styles.otpContainer}>
+                  {[1, 2, 3, 4].map((i) => (
+                    <TextInput
+                      key={`email-otp-${i}`}
+                      style={styles.otpBox}
+                      maxLength={1}
+                      keyboardType="number-pad"
+                      textAlign="center"
+                    />
+                  ))}
+                </View>
+              </View>
+            )}
+
+            <Text style={styles.inputLabel}>PHONE NUMBER</Text>
+            <View style={styles.rowContainer}>
+              <View style={[styles.inputContainer, { flex: 1, marginBottom: 0, marginRight: phone.length > 0 && !isPhoneOtpSent ? 12 : 0 }]}>
+                <Text style={styles.inputIcon}>📱</Text>
+                <Text style={styles.countryCode}>+91</Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder="(555) 000-0000"
+                  keyboardType="phone-pad"
+                  placeholderTextColor="#999"
+                  value={phone}
+                  onChangeText={setPhone}
+                />
+              </View>
+              {phone.length > 0 && !isPhoneOtpSent && (
+                <TouchableOpacity 
+                  style={styles.verifyButton}
+                  onPress={() => setIsPhoneOtpSent(true)}
+                >
+                  <Text style={styles.verifyButtonText}>Verify</Text>
+                </TouchableOpacity>
+              )}
             </View>
-            <Text style={styles.helperText}>A verification code will be sent to this number.</Text>
+
+            {isPhoneOtpSent && (
+              <View style={styles.otpSection}>
+                <Text style={styles.inputLabel}>ENTER PHONE OTP</Text>
+                <View style={styles.otpContainer}>
+                  {[1, 2, 3, 4].map((i) => (
+                    <TextInput
+                      key={`phone-otp-${i}`}
+                      style={styles.otpBox}
+                      maxLength={1}
+                      keyboardType="number-pad"
+                      textAlign="center"
+                    />
+                  ))}
+                </View>
+              </View>
+            )}
 
             {/* Checkbox Section */}
             <TouchableOpacity 
@@ -80,7 +137,7 @@ const CreateAccountScreen = ({ navigation }: any) => {
               style={styles.primaryButton}
               onPress={() => navigation.replace('MainTabs')}
             >
-              <Text style={styles.primaryButtonText}>Create Account</Text>
+              <Text style={styles.primaryButtonText}>Complete Registration →</Text>
             </TouchableOpacity>
           </View>
 
@@ -106,18 +163,10 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 16,
-  },
-  backButton: {
-    padding: 8,
-    marginLeft: -8,
-  },
-  backIcon: {
-    fontSize: 24,
-    color: '#3B28CC',
   },
   headerTitle: {
     fontSize: 22,
@@ -186,6 +235,47 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
+    color: '#333',
+  },
+  rowContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  verifyButton: {
+    backgroundColor: '#8B5CF6',
+    paddingHorizontal: 16,
+    height: 40,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  verifyButtonText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 13,
+  },
+  otpSection: {
+    backgroundColor: '#F5F3FF',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 20,
+    marginTop: -8,
+  },
+  otpContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+  },
+  otpBox: {
+    width: 50,
+    height: 50,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    fontSize: 20,
+    fontWeight: 'bold',
     color: '#333',
   },
   helperText: {

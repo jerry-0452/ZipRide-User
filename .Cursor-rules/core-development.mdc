@@ -1,0 +1,36 @@
+---
+
+description: Core Development Rules
+alwaysApply: true
+-----------------
+
+# Core Development Rules
+
+## Language & Framework
+
+* Use React Native with TypeScript ONLY
+* Use functional components only
+* Do NOT use class components
+
+## Project Structure
+
+* /screens → screen-level components
+* /components → reusable UI components
+* /services → API calls
+* /store → state management
+* /utils → helper functions
+
+## Naming Conventions
+
+* Screens: PascalCase (DriverHomeScreen)
+* Components: PascalCase
+* Variables: camelCase
+* Constants: UPPER_SNAKE_CASE
+
+## Code Style
+
+* Use async/await
+* Avoid nested callbacks
+* Keep functions small and focused
+* Add comments for complex logic
+

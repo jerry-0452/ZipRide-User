@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const LoginScreen = ({ navigation }: any) => {
@@ -7,52 +7,62 @@ const LoginScreen = ({ navigation }: any) => {
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.keyboardView}>
         
-        {/* Top Section with Logo */}
-        <View style={styles.topSection}>
-          <View style={styles.logoContainer}>
-            <Text style={styles.logoIcon}>⚡</Text>
-          </View>
-          <Text style={styles.logoText}>Zipride</Text>
-          <Text style={styles.tagline}>Premium urban mobility at your{"\n"}fingertips.</Text>
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.headerRight}>Zipride</Text>
         </View>
 
-        {/* Login Card */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Welcome Back</Text>
-          <Text style={styles.cardSubtitle}>Enter your details to continue your journey.</Text>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Login Card */}
+          <View style={styles.card}>
+            <View style={styles.iconWrapper}>
+              <View style={styles.lockIconContainer}>
+                <Text style={styles.lockIcon}>🔓</Text>
+              </View>
+            </View>
 
-          <Text style={styles.inputLabel}>EMAIL OR PHONE NUMBER</Text>
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputIcon}>@</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="e.g. rider@zipride.com"
-              placeholderTextColor="#999"
-              autoCapitalize="none"
-            />
+            <Text style={styles.cardTitle}>Welcome back</Text>
+            <Text style={styles.cardSubtitle}>Access your executive travel suite</Text>
+
+            <Text style={styles.inputLabel}>EMAIL OR PHONE NUMBER</Text>
+            <View style={styles.inputContainer}>
+              <Text style={styles.inputIcon}>👤</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Email or phone"
+                placeholderTextColor="#999"
+                autoCapitalize="none"
+              />
+            </View>
+
+            <TouchableOpacity 
+              style={styles.primaryButton}
+              onPress={() => navigation.replace('MainTabs')}
+            >
+              <Text style={styles.primaryButtonText}>Sign in</Text>
+              <Text style={styles.arrowIcon}>→</Text>
+            </TouchableOpacity>
+
+            <View style={styles.bottomSection}>
+              <Text style={styles.regularText}>New to Zipride? </Text>
+              <TouchableOpacity onPress={() => navigation.navigate('CreateAccount')}>
+                <Text style={styles.linkText}>Create Account</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
-          <TouchableOpacity 
-            style={styles.primaryButton}
-            onPress={() => navigation.replace('MainTabs')}
-          >
-            <Text style={styles.primaryButtonText}>Continue</Text>
-            <Text style={styles.arrowIcon}>→</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Bottom Links */}
-        <View style={styles.bottomSection}>
-          <TouchableOpacity onPress={() => navigation.navigate('CreateAccount')} style={styles.signUpRow}>
-            <Text style={styles.regularText}>New to Zipride? </Text>
-            <Text style={styles.linkText}>Create account</Text>
-          </TouchableOpacity>
-          <View style={styles.footerLinks}>
-            <Text style={styles.footerText}>Privacy Policy</Text>
-            <Text style={styles.dot}> • </Text>
-            <Text style={styles.footerText}>Terms of Service</Text>
+          {/* Footer Features */}
+          <View style={styles.footerFeatures}>
+            <View style={styles.featureItem}>
+              <Text style={styles.featureIcon}>🛡️</Text>
+              <Text style={styles.featureText}>SECURE 256-BIT</Text>
+            </View>
+            <View style={styles.featureItem}>
+              <Text style={styles.featureIcon}>⏱️</Text>
+              <Text style={styles.featureText}>INSTANT ACCESS</Text>
+            </View>
           </View>
-        </View>
+        </ScrollView>
         
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -62,84 +72,97 @@ const LoginScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F3FF', // Light purple background
+    backgroundColor: '#F8F6FF', // Very light purple/gray
   },
   keyboardView: {
     flex: 1,
   },
-  topSection: {
-    alignItems: 'center',
-    paddingTop: 60,
-    paddingBottom: 30,
-  },
-  logoContainer: {
-    width: 60,
-    height: 60,
-    backgroundColor: '#3B28CC',
-    borderRadius: 16,
-    alignItems: 'center',
+  header: {
+    flexDirection: 'row',
     justifyContent: 'center',
-    marginBottom: 16,
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 24,
   },
-  logoIcon: {
-    fontSize: 32,
-    color: '#fff',
-  },
-  logoText: {
-    fontSize: 32,
+  headerLeft: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#111',
-    marginBottom: 8,
   },
-  tagline: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-    lineHeight: 24,
+  headerRight: {
+    fontSize: 22,
+    fontWeight: '900',
+    color: '#111',
+    letterSpacing: -0.5,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 20,
+    paddingBottom: 40,
   },
   card: {
     backgroundColor: '#fff',
-    marginHorizontal: 20,
-    borderRadius: 24,
-    padding: 24,
+    borderRadius: 28,
+    padding: 32,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.05,
     shadowRadius: 20,
     elevation: 5,
+    marginTop: 20,
+    alignItems: 'center',
+  },
+  iconWrapper: {
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  lockIconContainer: {
+    width: 64,
+    height: 64,
+    backgroundColor: '#4C36E4', // Blueish purple
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  lockIcon: {
+    fontSize: 28,
+    color: '#fff',
   },
   cardTitle: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: 'bold',
     color: '#111',
     marginBottom: 8,
+    textAlign: 'center',
   },
   cardSubtitle: {
     fontSize: 15,
-    color: '#666',
-    marginBottom: 24,
-    lineHeight: 22,
+    color: '#555',
+    marginBottom: 32,
+    textAlign: 'center',
   },
   inputLabel: {
     fontSize: 12,
-    fontWeight: 'bold',
-    color: '#444',
-    marginBottom: 8,
+    fontWeight: '700',
+    color: '#333',
+    marginBottom: 10,
     letterSpacing: 0.5,
+    alignSelf: 'flex-start',
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#EFEFEF',
-    borderRadius: 12,
+    borderColor: '#E2E2E2',
+    borderRadius: 16,
     paddingHorizontal: 16,
-    marginBottom: 24,
+    marginBottom: 32,
     height: 56,
+    width: '100%',
   },
   inputIcon: {
     fontSize: 18,
-    color: '#666',
     marginRight: 12,
   },
   input: {
@@ -148,17 +171,19 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   primaryButton: {
-    backgroundColor: '#3B28CC',
+    backgroundColor: '#4C36E4',
     height: 56,
-    borderRadius: 12,
+    borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    width: '100%',
+    marginBottom: 24,
   },
   primaryButtonText: {
     color: '#fff',
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '500',
     marginRight: 8,
   },
   arrowIcon: {
@@ -166,35 +191,39 @@ const styles = StyleSheet.create({
     fontSize: 20,
   },
   bottomSection: {
-    marginTop: 40,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  signUpRow: {
-    flexDirection: 'row',
-    marginBottom: 16,
-  },
   regularText: {
-    color: '#666',
+    color: '#555',
     fontSize: 15,
   },
   linkText: {
-    color: '#3B28CC',
+    color: '#111',
     fontSize: 15,
     fontWeight: 'bold',
   },
-  footerLinks: {
+  footerFeatures: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 40,
+  },
+  featureItem: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginHorizontal: 12,
   },
-  footerText: {
-    color: '#AAA',
+  featureIcon: {
     fontSize: 12,
+    marginRight: 6,
+  },
+  featureText: {
+    color: '#888',
+    fontSize: 11,
     fontWeight: '600',
-  },
-  dot: {
-    color: '#AAA',
-    fontSize: 12,
-    marginHorizontal: 8,
+    letterSpacing: 0.5,
   },
 });
 

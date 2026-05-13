@@ -1,0 +1,38 @@
+---
+
+description: Product Requirements for Zipride Captain App
+alwaysApply: true
+-----------------
+
+# Product Requirements
+
+## Core Features
+
+* Driver onboarding
+* KYC verification
+* Ride request handling
+* Wallet system
+* Earnings tracking
+
+## KYC Requirements
+
+* Driving License (front + back)
+* RC (front + back)
+* Profile Photo (selfie)
+
+## Rules
+
+* All documents required before submission
+* Show preview before upload
+* Allow re-upload
+
+## Ride Flow
+
+* Driver receives multiple ride requests
+* Accepting one cancels others
+
+## Wallet Rules
+
+* Show pending commission
+* Block rides if commission > ₹300
+

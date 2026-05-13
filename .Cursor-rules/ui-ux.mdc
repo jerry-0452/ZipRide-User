@@ -1,0 +1,43 @@
+---
+
+description: UI/UX Design Rules
+alwaysApply: true
+-----------------
+
+# UI/UX Rules
+
+## Design Principles
+
+* Clean, minimal, modern UI
+* Inspired by Uber / Rapido apps
+* Use consistent spacing and typography
+* Avoid clutter
+
+## Components
+
+* Use reusable components:
+
+  * Button
+  * Input
+  * Card
+  * UploadBox
+
+## Layout
+
+* Use padding (16–20)
+* Use rounded corners (12–16)
+* Use soft shadows
+
+## Colors
+
+* Primary: Blue / Purple
+* Success: Green
+* Error: Red
+
+## UX Rules
+
+* Large tap areas
+* Clear CTA buttons
+* Loading indicators required
+* Error states must be handled
+
