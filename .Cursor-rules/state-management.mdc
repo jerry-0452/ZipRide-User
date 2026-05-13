@@ -1,0 +1,28 @@
+---
+
+description: State Management Rules
+alwaysApply: true
+-----------------
+
+# State Management Rules
+
+* Use Zustand or Redux Toolkit
+
+## Rules
+
+* Keep global state minimal
+* Use local state where possible
+* Avoid unnecessary re-renders
+
+## Structure
+
+/store/
+authStore.ts
+rideStore.ts
+walletStore.ts
+
+## Best Practices
+
+* Use selectors
+* Keep state normalized
+

@@ -1,0 +1,28 @@
+---
+
+description: API Integration Rules
+alwaysApply: true
+-----------------
+
+# API Integration Rules
+
+* Use Axios for API calls
+* Do not call APIs directly inside UI components
+* Use service layer abstraction
+
+## Structure
+
+/services/authService.ts
+/services/rideService.ts
+
+## Rules
+
+* Use async/await
+* Handle errors properly (try/catch)
+* Return structured responses
+
+## Example
+
+* Do not mix UI and API logic
+* Always separate concerns
+

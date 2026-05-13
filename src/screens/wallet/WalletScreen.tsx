@@ -7,13 +7,7 @@ const WalletScreen = ({ navigation }: any) => {
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.headerButton}>
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
         <Text style={styles.headerTitle}>Wallet</Text>
-        <TouchableOpacity style={styles.headerButton}>
-          <Text style={styles.menuIcon}>⋮</Text>
-        </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -36,9 +30,6 @@ const WalletScreen = ({ navigation }: any) => {
         {/* Linked Methods */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Linked Methods</Text>
-          <TouchableOpacity>
-            <Text style={styles.manageText}>MANAGE {'>'}</Text>
-          </TouchableOpacity>
         </View>
 
         <TouchableOpacity style={styles.methodCard}>
@@ -129,7 +120,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
     backgroundColor: '#FCFBFF',
@@ -152,7 +143,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 20,
-    paddingBottom: 40,
+    paddingBottom: 100,
   },
   balanceCard: {
     backgroundColor: '#4F26E9',

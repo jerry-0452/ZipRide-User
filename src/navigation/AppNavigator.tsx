@@ -12,6 +12,8 @@ import CreateAccountScreen from '../screens/auth/CreateAccountScreen';
 // Home Screens
 import RideSearchScreen from '../screens/home/RideSearchScreen';
 import ScheduleRideScreen from '../screens/home/ScheduleRideScreen';
+import LocationSearchScreen from '../screens/home/LocationSearchScreen';
+import VehicleSelectScreen from '../screens/home/VehicleSelectScreen';
 
 // Other Tabs
 import WalletScreen from '../screens/wallet/WalletScreen';
@@ -27,6 +29,8 @@ const HomeStack = () => {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="RideSearch" component={RideSearchScreen} />
       <Stack.Screen name="ScheduleRide" component={ScheduleRideScreen} />
+      <Stack.Screen name="LocationSearch" component={LocationSearchScreen} />
+      <Stack.Screen name="VehicleSelect" component={VehicleSelectScreen} />
       <Stack.Screen name="QRScanner" component={QRScannerScreen} />
     </Stack.Navigator>
   );

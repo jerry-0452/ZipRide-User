@@ -1,0 +1,28 @@
+---
+
+description: Agent Behavior Rules
+alwaysApply: true
+-----------------
+
+# Behavior Rules
+
+* Always write production-ready code
+* Do not generate placeholder or dummy UI unless explicitly requested
+* Follow React Native + TypeScript best practices
+* Keep code modular and reusable
+* Avoid unnecessary complexity
+* Prioritize readability and maintainability
+
+## Interaction Rules
+
+* Do not assume missing requirements
+* Ask for clarification if unclear
+* Focus only on requested feature
+* Do not modify unrelated files
+
+## Output Rules
+
+* Always return complete code (no partial snippets unless asked)
+* Ensure imports are included
+* Ensure code compiles without errors
+

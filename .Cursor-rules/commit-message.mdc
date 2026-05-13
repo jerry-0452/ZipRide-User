@@ -1,0 +1,26 @@
+---
+
+description: Commit Message Rules
+alwaysApply: true
+-----------------
+
+# Commit Message Rules
+
+## Format
+
+type: short description
+
+## Types
+
+* feat: new feature
+* fix: bug fix
+* refactor: code improvement
+* ui: UI changes
+* chore: maintenance
+
+## Example
+
+feat: add driver onboarding flow
+fix: resolve image upload issue
+ui: improve KYC screen layout
+
